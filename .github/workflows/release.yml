@@ -27,7 +27,15 @@ jobs:
             ext: ""
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      # This repo uses SHA-256 commit IDs, which actions/checkout cannot clone.
+      # Plain git fetches the pushed commit instead (public repo, no token).
+      - name: Checkout
+        shell: bash
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
       - name: Linux build libraries
         if: runner.os == 'Linux'
