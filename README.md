@@ -6,6 +6,24 @@
 
 Crabacus is a small desktop app for Windows, Linux and macOS. Pick a folder once, such as a backup drive full of photos and videos. Crabacus reads the whole tree in one pass, then shows the file count, total size and subfolder count of every folder inside it. Browsing into subfolders reads from memory, so each click answers in under a millisecond.
 
+<p align="center"><img src="docs/crabacus-demo.gif" width="800" alt="Crabacus indexing a backup drive, then browsing into iPhone 15 Pro, 2024, sorting and jumping back"></p>
+
+<p align="center"><sub>Demo drive: 57,640 placeholder photo and video files (1.30 TB) in folders per camera and phone. Indexed in 460 ms.</sub></p>
+
+## How it works
+
+1. Click "Index a folder…" and pick a drive or folder. Crabacus reads the whole tree once, with live counts and a Cancel button.
+
+   <img src="docs/screenshot-indexing.png" width="700" alt="Indexing in progress: folders read, files counted and bytes so far">
+
+2. Every subfolder appears with its file count, size, subfolder count and share of the parent. Click a column header to sort.
+
+   <img src="docs/screenshot-drive.png" width="700" alt="Drive view: one row per device folder with files, size and share">
+
+3. Click any folder to open it. The totals come from memory, so each click is instant. The path at the top jumps back to any parent.
+
+   <img src="docs/screenshot-folder.png" width="700" alt="Folder view for iPhone 15 Pro: one row per year">
+
 ## Features
 
 - Index a root folder once. Every subfolder's totals are ready after that one scan.
