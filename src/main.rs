@@ -492,9 +492,9 @@ impl eframe::App for App {
 /// 100 px margin so it matches the size of other Dock icons.
 fn window_icon(builder: egui::ViewportBuilder) -> egui::ViewportBuilder {
     let png: &[u8] = if cfg!(target_os = "macos") {
-        include_bytes!("../assets/icon-macos.png")
+        include_bytes!("../assets/icon-macos-256.png")
     } else {
-        include_bytes!("../assets/icon.png")
+        include_bytes!("../assets/icon-256.png")
     };
     match eframe::icon_data::from_png_bytes(png) {
         Ok(icon) => builder.with_icon(icon),

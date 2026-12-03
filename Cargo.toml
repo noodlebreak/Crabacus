@@ -1,6 +1,6 @@
 [package]
 name = "crabacus"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Instant file counts and folder sizes for any folder tree, with a desktop GUI"
 license = "MIT"
@@ -8,13 +8,13 @@ repository = "https://github.com/noodlebreak/Crabacus"
 build = "build.rs"
 
 [profile.release]
-opt-level = 3
+opt-level = "s"
 lto = true
 codegen-units = 1
 strip = true
 
 [dependencies]
-eframe = "0.37.0"
+eframe = { version = "0.37.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "system_fonts", "wayland", "x11"] }
 rfd = "0.18.0"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
